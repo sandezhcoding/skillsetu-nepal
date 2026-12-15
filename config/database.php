@@ -1,23 +1,24 @@
 <?php
-// Database connection will be configured in the backend milestone.
-$host = 'localhost';
-$dbname = 'skillsetu_nepal';
-$username = 'root';
-$password = '';
+// SkillSetu Nepal — PDO MySQL Database Connection
+// Configure credentials via environment variables or local XAMPP defaults below.
+
+$DB_HOST = getenv('SKILLSETU_DB_HOST') ?: '127.0.0.1';
+$DB_NAME = getenv('SKILLSETU_DB_NAME') ?: 'skillsetu_nepal';
+$DB_USER = getenv('SKILLSETU_DB_USER') ?: 'root';
+$DB_PASS = getenv('SKILLSETU_DB_PASS') ?: '';
+
+$pdo = null;
+$db_error = null;
 
 try {
-    $pdo = new PDO(
-        "mysql:host={$host};dbname={$dbname};charset=utf8mb4",
-        $username,
-        $password,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]
-    );
+    $dsn = "mysql:host={$DB_HOST};dbname={$DB_NAME};charset=utf8mb4";
+    $pdo = new PDO($dsn, $DB_USER, $DB_PASS, [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ]);
 } catch (PDOException $e) {
-    // Avoid exposing database details to visitors.
-    error_log($e->getMessage());
-    exit('Database connection failed. Please check the local setup.');
+    // Safe error handling: never expose raw credentials or stack traces to end users
+    error_log('SkillSetu DB Connection Error: ' . $e->getMessage());
+    $db_error = 'Database connection is not ready yet. Please start MySQL in XAMPP and import database/skillsetu_nepal.sql.';
 }

@@ -1,5 +1,14 @@
-/vendor/
-/.env
+# Environment & local secrets
+.env
+config/local.php
+
+# User uploads
+assets/uploads/profiles/*
+assets/uploads/projects/*
+assets/uploads/certificates/*
+!assets/uploads/**/.gitkeep
+
+# OS & Editor files
 .DS_Store
 Thumbs.db
-*.log
+.vscode/

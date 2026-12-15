@@ -1,0 +1,129 @@
+/* =====================================================================
+   SkillSetu Nepal — Respectful Cinematic Divine Atmosphere Animations
+   - Gentle Golden Particles & Sunlight Rays
+   - Graceful Distant Hanuman Flying Silhouette with Golden Trail
+   - Lord Ram's Divine Dhanush Bow Draw & Golden Light Arrow Sequence
+   - Full prefers-reduced-motion & manual Pause support
+   ===================================================================== */
+
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Soft floating golden particles */
+.gold-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF3C4 0%, #F59E0B 65%, transparent 100%);
+  opacity: 0.55;
+  animation: floatGold 9s ease-in-out infinite;
+}
+.gold-particle:nth-child(2) { width: 4px; height: 4px; animation-duration: 11s; animation-delay: 1.5s; }
+.gold-particle:nth-child(3) { width: 6px; height: 6px; animation-duration: 13s; animation-delay: 3s; }
+.gold-particle:nth-child(4) { width: 3px; height: 3px; animation-duration: 8s; animation-delay: 0.8s; }
+.gold-particle:nth-child(5) { width: 5px; height: 5px; animation-duration: 12s; animation-delay: 2.2s; }
+
+@keyframes floatGold {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.25; }
+  50% { transform: translateY(-28px) translateX(12px); opacity: 0.78; }
+}
+
+/* Distant Graceful Hanuman Flying Layer */
+.hanuman-sky-layer {
+  position: absolute;
+  top: 13%;
+  left: -18%;
+  width: 220px;
+  height: 74px;
+  z-index: 2;
+  opacity: 0;
+  animation: hanumanGlide 18s ease-in-out 1.2s forwards;
+}
+@keyframes hanumanGlide {
+  0%   { transform: translate3d(0, 12px, 0) scale(0.85); opacity: 0; }
+  12%  { opacity: 0.72; }
+  50%  { transform: translate3d(62vw, -16px, 0) scale(0.95); opacity: 0.82; }
+  88%  { opacity: 0.65; }
+  100% { transform: translate3d(125vw, -30px, 0) scale(0.82); opacity: 0; }
+}
+
+/* Lord Ram's Divine Dhanush Arrow Sequence (Single elegant cinematic pass, replayable) */
+.dhanush-stage {
+  position: absolute;
+  right: 4%;
+  bottom: 12%;
+  width: min(460px, 85vw);
+  height: 150px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.dhanush-energy {
+  opacity: 0;
+  transform-origin: center;
+  animation: energyGather 6.5s ease-out 0.8s forwards;
+}
+@keyframes energyGather {
+  0%   { opacity: 0; transform: scale(0.4); }
+  28%  { opacity: 0.95; transform: scale(1.15); }
+  45%  { opacity: 1; transform: scale(1.0); }
+  62%  { opacity: 0.25; transform: scale(1.6); }
+  100% { opacity: 0; transform: scale(2.0); }
+}
+
+.dhanush-arrow-group {
+  opacity: 0;
+  animation: arrowRelease 6.5s cubic-bezier(0.22, 0.8, 0.25, 1) 0.8s forwards;
+}
+@keyframes arrowRelease {
+  0%   { transform: translateX(0); opacity: 0; }
+  12%  { transform: translateX(0); opacity: 0.95; }
+  36%  { transform: translateX(26px); opacity: 1; } /* Draw back */
+  46%  { transform: translateX(26px); opacity: 1; } /* Energy hold */
+  82%  { transform: translateX(-620px) translateY(-90px); opacity: 0.9; } /* Smooth sky flight */
+  100% { transform: translateX(-760px) translateY(-110px); opacity: 0; }
+}
+
+.dhanush-trail {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  opacity: 0;
+  animation: trailGlow 6.5s ease-out 0.8s forwards;
+}
+@keyframes trailGlow {
+  0%, 44% { stroke-dashoffset: 420; opacity: 0; }
+  68%     { stroke-dashoffset: 0; opacity: 0.85; }
+  100%    { stroke-dashoffset: -120; opacity: 0; }
+}
+
+/* Reduced-Motion & Manual Pause State */
+body.animations-paused .gold-particle,
+body.animations-paused .hanuman-sky-layer,
+body.animations-paused .dhanush-energy,
+body.animations-paused .dhanush-arrow-group,
+body.animations-paused .dhanush-trail {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-particle,
+  .hanuman-sky-layer,
+  .dhanush-energy,
+  .dhanush-arrow-group,
+  .dhanush-trail {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hanuman-sky-layer { width: 140px; top: 10%; }
+  .dhanush-stage { display: none; }
+}
